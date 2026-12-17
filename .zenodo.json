@@ -1,0 +1,27 @@
+{
+  "title": "TT-CCV: Temporal Transformer Framework for Forensic Malware Analysis with Probabilistic Chain-of-Custody Verification (source code)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "MIT",
+  "description": "<p>Source code of TT-CCV, the baseline implementations (BiLSTM, signature rules, random forest, XGBoost, LightGBM, CatBoost), the sequence-construction scripts for CICIDS2017, DARPA Transparent Computing Engagement 3, IoT-23 and EMBER 2018, and the generator of synthetic chain-of-custody metadata and injected custody violations. TT-CCV combines a temporal evidence lineage encoder, custody-penalised attention, a causal consistency graph network with an edge-intervention test, a probabilistic chain-of-custody verifier with Monte Carlo uncertainty, and a decision-fusion layer with calibration, abstention and a hash-chained audit log. The datasets are not included; they are available from their providers.</p>",
+  "creators": [
+    {"name": "Nigam, Nikhil", "affiliation": "SRM University-AP, Amaravati, India"},
+    {"name": "Beg, Rijvan", "affiliation": "Department of Computer Science and Engineering, SRM University-AP, Amaravati-522240, Andhra Pradesh, India"},
+    {"name": "Patidar, Gopal", "affiliation": "ICFAI University, Jaipur, India"},
+    {"name": "Sahu, Ajay", "affiliation": "SRM University-AP, Amaravati, India"},
+    {"name": "Devkar, Chetna", "affiliation": "Maulana Azad National Institute of Technology Bhopal, India"},
+    {"name": "Khan, Mohammad Sajid", "affiliation": "All Saints' College of Technology, Bhopal, India"},
+    {"name": "Saurabh, Praneet", "affiliation": "Manipal University Jaipur, India"},
+    {"name": "Kumar, Ajay", "affiliation": "Manipal University Jaipur, India"}
+  ],
+  "keywords": [
+    "temporal transformers",
+    "digital forensics",
+    "malware analysis",
+    "chain-of-custody verification",
+    "causal graph learning",
+    "uncertainty quantification",
+    "audit trail"
+  ]
+}
