@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ttccv"
+version = "1.0.0"
+description = "TT-CCV: temporal transformer framework for forensic malware analysis with probabilistic chain-of-custody verification"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Rijvan Beg", email = "rijvan.b@srmap.edu.in"}]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "torch>=2.1",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Repository = "https://github.com/rijvan123/TT-CCV"
+Issues = "https://github.com/rijvan123/TT-CCV/issues"
+
+[project.optional-dependencies]
+boosting = ["xgboost>=2.0", "lightgbm>=4.0", "catboost>=1.2"]
+test = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["ttccv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

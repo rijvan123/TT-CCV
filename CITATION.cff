@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "TT-CCV: Temporal Transformer Framework for Forensic Malware Analysis with Probabilistic Chain-of-Custody Verification"
+version: 1.0.0
+license: MIT
+contact:
+  - given-names: Rijvan
+    family-names: Beg
+    email: rijvan.b@srmap.edu.in
+    affiliation: "Department of Computer Science and Engineering, SRM University-AP, Amaravati-522240, Andhra Pradesh, India"
+repository-code: "https://github.com/rijvan123/TT-CCV"
+url: "https://github.com/rijvan123/TT-CCV"
+# After the Zenodo release, add:
+# doi: "10.5281/zenodo.<record>"
+# date-released: "YYYY-MM-DD"
+authors:
+  - given-names: Nikhil
+    family-names: Nigam
+    affiliation: "Department of Computer Science & Engineering, SRM University-AP, Amaravati, Andhra Pradesh, India"
+  - given-names: Rijvan
+    family-names: Beg
+    email: rijvan.b@srmap.edu.in
+    affiliation: "Department of Computer Science and Engineering, SRM University-AP, Amaravati-522240, Andhra Pradesh, India"
+  - given-names: Gopal
+    family-names: Patidar
+    affiliation: "ICFAI University, Jaipur, Rajasthan, India"
+  - given-names: Ajay
+    family-names: Sahu
+    affiliation: "Department of Computer Science & Engineering, SRM University-AP, Amaravati, Andhra Pradesh, India"
+  - given-names: Chetna
+    family-names: Devkar
+    affiliation: "Maulana Azad National Institute of Technology Bhopal, India"
+  - given-names: Mohammad Sajid
+    family-names: Khan
+    affiliation: "All Saints' College of Technology, Bhopal, India"
+  - given-names: Praneet
+    family-names: Saurabh
+    affiliation: "Manipal University Jaipur, Jaipur, Rajasthan, India"
+  - given-names: Ajay
+    family-names: Kumar
+    affiliation: "Manipal University Jaipur, Jaipur, Rajasthan, India"
+keywords:
+  - temporal transformers
+  - digital forensics
+  - malware analysis
+  - chain-of-custody verification
+  - causal graph learning
+  - uncertainty quantification
+  - audit trail

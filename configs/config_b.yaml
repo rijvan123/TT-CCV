@@ -1,0 +1,55 @@
+# Configuration B (Table 7): used for all main experiments, including the static EMBER variant.
+# Values marked "implementation choice" are not given in the paper; see docs/implementation_notes.md.
+model:
+  embed_dim: 128            # embedding dimension d
+  hidden_dim: 256           # hidden size of the ACAT feed-forward layers, CFC-GN and the head
+  token_dim: 32             # event-token embedding inside phi(x_i)            (implementation choice)
+  n_heads: 6                # attention heads n_h
+  head_dim: 24              # 6 x 24 = 144, projected back to 128 by W_O
+  acat_layers: 2            # number of ACAT blocks                             (implementation choice)
+  lambda_h: 0.50            # integrity gate strength, Eq. (3)
+  lambda_d: 0.15            # temporal decay of lineage edges, Eq. (4); per second of time difference
+  lambda_c: 0.30            # custody penalty coefficient, Eq. (6)
+  cost_weights: [0.5, 0.3, 0.2]   # (w_a, w_b, w_c), Eq. (5)
+  graph_layers: 3           # CFC-GN layers L
+  graph_layer_norm: true    # LayerNorm after each CFC-GN layer                 (implementation choice)
+  gamma: 0.25               # weight of L_causal, Eq. (13)
+  theta: 0.55               # edge-retention threshold, Eq. (9)
+  top_k: 8                  # top-k attention edges tested per target record
+  topk_mode: per_target     # per_target | global
+  delta_normalization: max  # max: Delta divided by its per-sequence maximum before theta; none: Eq. (9) as written
+  delta: 0.002              # clock tolerance delta (s) = 2 ms
+  dropout: 0.1              #                                                   (implementation choice)
+  head_dropout: 0.2         # dropout of the head, also used for the MC passes  (implementation choice)
+  time_periods: [0.001, 86400.0]   # shortest and longest period of TE(.) in seconds (implementation choice)
+custody:
+  prior: 0.70               # prior pi of Eq. (10)
+  mc_passes: 500            # Monte Carlo passes S, Eq. (11)
+  hash_rate_edges: [0.90, 0.95, 0.99, 1.0]   # bins of the hash-match rate   (implementation choice)
+  count_clip: 3             # indicator counts clipped at this value            (implementation choice)
+  laplace_alpha: 1.0        # Laplace smoothing of the likelihoods
+  no_pccv_rule: all         # ablation 'Without PCCV': all (every record passes Eq. 2) | mean (mean g >= 0.5)
+fusion:
+  weights: [0.40, 0.30, 0.30]   # (w1, w2, w3), Eq. (12)
+  tau_r: 0.72
+  tau_sigma: 0.12
+loss:
+  rho1: 0.25
+  rho2: 0.15
+train:
+  lr: 0.001                 # AdamW
+  weight_decay: 0.01        #                                                   (implementation choice)
+  batch_size: 32
+  max_epochs: 50
+  patience: 7               # early stopping on validation cross-entropy
+  grad_clip: 1.0            #                                                   (implementation choice)
+eval:
+  ece_bins: 15
+  tcs_pairs: path           # path: all ordered pairs joined by retained paths; edge: retained edges only
+  latency_samples: 200
+adversarial:
+  n_sequences: 2000
+  insert_fraction: 0.05
+  jitter: 0.002             # +- delta
+  epsilon: 0.02
+seeds: [11, 23, 37, 53, 71]

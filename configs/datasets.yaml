@@ -1,0 +1,38 @@
+# Sequence construction of Section 4.1 and Table 5. Raw-data locations are defaults; see docs/data.md.
+cicids2017:
+  loader: cicids2017
+  raw: data/raw/CICIDS2017            # labelled flow CSVs with flow IDs, IPs and timestamps
+  sizes: {train: 34800, val: 6200, test: 10000}
+  window: [50, 120]                   # flows per source host; split unit: host and capture day
+darpa_tc:
+  loader: darpa_tc
+  raw: data/raw/DARPA_TC_E3           # CDM18 JSON records
+  ground_truth: data/raw/DARPA_TC_E3/ground_truth.csv
+  sizes: {train: 41600, val: 7400, test: 10000}
+  window: [50, 120]                   # host audit events; split unit: host and attack scenario
+iot23:
+  loader: iot23
+  raw: data/raw/IoT-23                # conn.log.labeled files
+  sizes: {train: 38400, val: 6800, test: 10000}
+  window: [50, 120]                   # connections per capture; split unit: capture scenario
+ember:
+  loader: ember
+  raw: data/raw/ember2018             # vectorised features (X_train.dat, y_train.dat, X_test.dat, y_test.dat)
+  sizes: {train: 60000, val: 10000, test: 10000}   # official temporal split; validation from the training period
+synthetic:
+  loader: synthetic
+  sizes: {train: 600, val: 150, test: 300}
+  window: [20, 40]
+common:
+  feature_dim: 128
+  noise_threshold: 0.02               # records with a logging-noise score above this are removed
+  label_rule: any                     # a window is malicious when it contains an attack record
+  split_mode: group                   # group | random (random is the leakage-prone reference of Table S3)
+  balance: true                       # balanced classes in every split
+  seed: 0
+custody:                              # synthetic custody metadata (Section 4.1)
+  delta: 0.002
+  violation_rate: {train: 0.25, val: 0.5, test: 0.5}
+  records_per_violation: [1, 3]
+  source_auth_beta: [9.0, 1.0]
+  timestamp_alteration_prob: 0.5

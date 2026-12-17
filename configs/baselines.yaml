@@ -1,0 +1,30 @@
+# Baselines of Table 6 and the additional classifiers of Table S4. Grids are searched on the
+# validation split (selection by validation macro-F1) when tune is true; otherwise 'selected' is used.
+b1:
+  tune: true
+  grid: {width: [64, 128], dropout: [0.1, 0.3], lr: [0.0003, 0.001]}
+  selected: {width: 128, dropout: 0.3, lr: 0.001}
+  max_epochs: 50
+  patience: 7
+  batch_size: 32
+b2:
+  tune: true
+  grid: {min_support: [10, 25, 50], min_confidence: [0.4, 0.5, 0.6]}
+  selected: {min_support: 25, min_confidence: 0.5}   # Table 6 reports support 25; the threshold is not reported
+  static_features: 512                               # EMBER: number of binned static features
+  static_bins: 4
+b3:
+  tune: true
+  grid: {n_estimators: [100, 300, 500], max_depth: [8, 16, null], min_samples_leaf: [1, 2], max_features: sqrt}
+  selected: {n_estimators: 500, max_depth: null, min_samples_leaf: 2, max_features: sqrt}
+# Settings of the gradient-boosted classifiers are not reported in the paper; these are defaults.
+xgboost:
+  tune: false
+  selected: {n_estimators: 500, learning_rate: 0.05, max_depth: 6}
+lightgbm:
+  tune: false
+  selected: {n_estimators: 500, learning_rate: 0.05, num_leaves: 63}
+catboost:
+  tune: false
+  selected: {n_estimators: 500, learning_rate: 0.05, max_depth: 6}
+ece_bins: 15

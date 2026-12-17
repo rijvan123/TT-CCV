@@ -1,0 +1,12 @@
+# Small settings for the synthetic demo (a few minutes on a CPU). Not a configuration of the paper.
+inherits: config_b.yaml
+custody:
+  mc_passes: 100
+train:
+  max_epochs: 12
+  patience: 3
+eval:
+  latency_samples: 20
+adversarial:
+  n_sequences: 100
+seeds: [11, 23]

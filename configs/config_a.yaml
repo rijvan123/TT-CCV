@@ -1,0 +1,30 @@
+# Configuration A (Table 7): sensitivity analysis on DARPA with 300-event sequences.
+# Prepare the DARPA data with --window 300 300 for this configuration.
+inherits: config_b.yaml
+model:
+  embed_dim: 256
+  hidden_dim: 256
+  n_heads: 8
+  head_dim: 32
+  lambda_h: 0.60
+  lambda_d: 0.10
+  lambda_c: 0.40
+  graph_layers: 4
+  gamma: 0.30
+  theta: 0.60
+  top_k: 12
+custody:
+  prior: 0.92
+  mc_passes: 500
+fusion:
+  weights: [0.5, 0.3, 0.2]
+  tau_r: 0.75
+  tau_sigma: 0.10
+loss:
+  rho1: 0.30
+  rho2: 0.20
+train:
+  lr: 0.0003
+  batch_size: 16
+  max_epochs: 60
+  patience: 8
