@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.pt
+# prepared data and results are produced locally and not tracked
+data/*
+!data/README.md
+results/*
+!results/README.md
+catboost_info/
